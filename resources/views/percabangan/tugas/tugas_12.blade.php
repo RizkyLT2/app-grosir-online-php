@@ -1,0 +1,1 @@
+<h1>Kategori Menentukan Kategori Karyawan Berdasarkan Masa Kerja - {{$kategori}}</h1>

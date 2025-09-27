@@ -1,0 +1,1 @@
+<h1>Menghitung Diskon Berdasarkan Usia - {{$total_harga}}</h1>

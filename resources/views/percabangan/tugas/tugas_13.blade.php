@@ -1,0 +1,1 @@
+<h1>Kategori Menentukan Status Kredit Berdasarkan Jumlah Pinjaman - {{$kategori}}</h1>

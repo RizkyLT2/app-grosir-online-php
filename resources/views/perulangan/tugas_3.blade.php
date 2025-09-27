@@ -1,0 +1,1 @@
+<h3>Tugas 3: Jumlah bilangan ganjil dari 1 sampai 50 adalah: {{$ganjil}}</h3>
