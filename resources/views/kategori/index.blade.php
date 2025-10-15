@@ -42,11 +42,12 @@
                             </tr>
                         </tfoot>
                         <tbody>
+                            @foreach($kategori as $kategori)
                             <tr>
-                                <td>Es teh</td>
-                                <td>Minuman</td>
+                                <td>{{$kategori->nama}}</td>
+                                <td>{{$kategori->deskripsi}}</td>
                                 <td class="text-center">
-                                    <a href="{{ route('Kategori.edit', 1) }}" class="btn btn-warning btn-sm">
+                                    <a href="{{ route('Kategori.edit', $kategori->id) }}" class="btn btn-warning btn-sm">
                                         <i class="fa fa-pencil-alt text-white"></i>
                                     </a>
                                     <a href="{{ route('Kategori.edit', 1) }}" class="btn btn-danger btn-sm">
@@ -54,6 +55,7 @@
                                     </a>
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

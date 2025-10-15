@@ -1,1 +1,0 @@
-<h1>Kategori Kendaraan Berdasarkan Jenis - {{$jenis}}</h1>

@@ -21,25 +21,26 @@
             </div>
         </div>
         <div class="card-body">
-            <form action="{{ route('users.index') }}" method="post">
-                @csrf
+            <form action="{{ route('users.update', $user->id) }}" method="post">
+                    @csrf
+                    @method('patch')
             <div class="mb-3">
                 <label for="">
                     <strong>Nama</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan nama pengguna">
+                <input type="text" name="name" value="{{$user->name}}" class="form-control" placeholder="Masukkan nama pengguna">
             </div>
             <div class="mb-3">
                 <label for="">
                     <strong>Email</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan email pengguna">
+                <input type="text" name="email" value="{{$user->email}}" class="form-control" placeholder="Masukkan email pengguna">
             </div>
             <div class="mb-3">
                 <label for="">
                     <strong>Password</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan password pengguna">
+                <input type="text" name="password" class="form-control" placeholder="Masukkan password pengguna">
             </div>
             <div class="mb-3">
                 <button class="btn btn-primary">Diubah</button>

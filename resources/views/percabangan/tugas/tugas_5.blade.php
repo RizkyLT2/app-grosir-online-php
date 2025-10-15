@@ -1,1 +1,0 @@
-<h1>Kategori Pelanggan Berdasarkan Titik Loyalitas - {{$kategori}}</h1>

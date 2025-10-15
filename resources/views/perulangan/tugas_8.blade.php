@@ -1,1 +1,0 @@
-<h3>Tugas 8: Jumlah bilangan genap dari 1 sampai 50 adalah: {{$jumlah}}</h3>

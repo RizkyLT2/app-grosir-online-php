@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+Use App\Models\User;
 
 class UserController extends Controller
 {
@@ -11,7 +12,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        return view('users.index');
+        $user = User::get();
+        return view('users.index', compact('user'));
     }
 
     /**
@@ -27,7 +29,12 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        return view('users.index');
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => $request->password
+        ]);
+        return redirect()->route('users.index');
     }
 
     /**
@@ -43,7 +50,8 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        return view('users.edit');
+        $user = User::find ($id);
+        return view('users.edit', compact('user'));
     }
 
     /**
@@ -51,7 +59,13 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $user = User::find ($id);
+        $user = $user->update([
+            'name' => $request->has('name') ? $request->name : $user->name,
+            'email' => $request->has('email') ? $request->email : $user->email,
+            'password' => $request->has('password') && $request->password !== null ? $request->password : $user->password
+        ]);
+        return redirect()->route('users.index');
     }
 
     /**

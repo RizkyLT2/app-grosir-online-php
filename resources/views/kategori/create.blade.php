@@ -27,13 +27,13 @@
                 <label for="">
                     <strong>Nama</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan nama">
+                <input type="text" name="nama" class="form-control" placeholder="Masukkan nama">
             </div>
             <div class="mb-3">
                 <label for="">
                     <strong>Deskripsi</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan Deskripsi">
+                <input type="text" name="deskripsi" class="form-control" placeholder="Masukkan nama">
             </div>
             <div class="mb-3">
                 <button class="btn btn-primary">Simpan</button>

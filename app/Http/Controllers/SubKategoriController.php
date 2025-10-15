@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\SubKategori;
 
 class SubKategoriController extends Controller
 {
@@ -11,7 +12,8 @@ class SubKategoriController extends Controller
      */
     public function index()
     {
-        return view('subkategori.index');
+        $subkategori = SubKategori::get();
+        return view('subkategori.index', compact('subkategori'));
     }
 
     /**
@@ -27,7 +29,12 @@ class SubKategoriController extends Controller
      */
     public function store(Request $request)
     {
-        return view('subkategori.index');
+        SubKategori::create([
+            'kategori' => $request->kategori,
+            'nama' => $request->nama,
+            'deskripsi' => $request->deskripsi
+        ]);
+        return redirect()->route('subkategori.index');
     }
 
     /**
@@ -43,7 +50,8 @@ class SubKategoriController extends Controller
      */
     public function edit(string $id)
     {
-        return view('subkategori.edit');
+        $subkategori = SubKategori::find ($id);
+        return view('subkategori.index', compact('subkategori'));
     }
 
     /**
@@ -51,7 +59,13 @@ class SubKategoriController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $subkategori = SubKategori::find ($id);
+        $subkategori = $subkategori->update([
+            'kategori' => $request->kategori,
+            'nama' => $request->nama,
+            'deskripsi' => $request->deskripsi
+        ]);
+        return redirect()->route('subkategori.index');
     }
 
     /**

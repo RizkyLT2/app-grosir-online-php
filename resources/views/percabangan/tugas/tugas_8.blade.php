@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Status Keanggotaan Berdasarkan Poin - {{$kategori}}</h1>

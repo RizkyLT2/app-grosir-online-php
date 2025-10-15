@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Kategori Usia Anak Berdasarkan Rentang Tahun - {{$ketegori}}</h1>

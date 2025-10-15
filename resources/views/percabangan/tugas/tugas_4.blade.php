@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Kategori Pembelian - {{$kategori}}</h1>

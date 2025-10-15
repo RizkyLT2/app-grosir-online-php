@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Kategori Rumah Berdasarkan Luas Tanah - {{$kategori}}</h1>

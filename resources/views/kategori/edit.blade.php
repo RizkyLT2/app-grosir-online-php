@@ -21,19 +21,20 @@
             </div>
         </div>
         <div class="card-body">
-            <form action="{{ route('Kategori.index') }}" method="post">
+            <form action="{{ route('Kategori.update', $kategori->id) }}" method="post">
                 @csrf
+                @method('patch')
             <div class="mb-3">
                 <label for="">
                     <strong>Nama</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan nama">
+                <input type="text" name="nama" value="{{$kategori->nama}}" class="form-control" placeholder="Masukkan nama">
             </div>
             <div class="mb-3">
                 <label for="">
                     <strong>Deskripsi</strong>
                 </label>
-                <input type="text" class="form-control" placeholder="Masukkan deskripsi">
+                <input type="text" name="deskripsi" value="{{$kategori->deskripsi}}" class="form-control" placeholder="Masukkan deskripsi">
             </div>
             <div class="mb-3">
                 <button class="btn btn-primary">Diubah</button>

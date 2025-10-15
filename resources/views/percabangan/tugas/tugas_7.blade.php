@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Status Lulus Berdasarkan Nilai Akhir - {{$hasil}}</h1>

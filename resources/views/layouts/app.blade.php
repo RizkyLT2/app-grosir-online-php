@@ -50,18 +50,41 @@
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
-
-           
             <!-- Nav Item - Tables -->
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Category.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Penjualan</span></a>
+            </li>
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Products.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Produk</span></a>
+            </li>
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Customers.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Pelanggan</span></a>
+            </li>
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Sales.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Pembayaran</span></a>
+            </li>
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Sale_items.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Pengguna</span></a>
+            </li>
+           <li class="nav-item">
+                <a class="nav-link" href="{{ route('Payments.index') }}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>pengaturan</span></a>
+            </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('Kategori.index') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Kategori</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('subkategori.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>SubKategori</span></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('users.index') }}">

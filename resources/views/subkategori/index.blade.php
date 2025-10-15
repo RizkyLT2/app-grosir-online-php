@@ -44,12 +44,13 @@
                             </tr>
                         </tfoot>
                         <tbody>
+                            @foreach($subkategori as $subkategori)
                             <tr>
-                                <td>afsfer</td>
-                                <td>zgdsf</td>
-                                <td>atfsfsd</td>
+                                <td>{{$subkategori->kategori}}</td>
+                                <td>{{$subkategori->nama}}</td>
+                                <td>{{$subkategori->deskripsi}}</td>
                                 <td class="text-center">
-                                    <a href="{{ route('subkategori.edit', 1) }}" class="btn btn-warning btn-sm">
+                                    <a href="{{ route('subkategori.edit', $subkategori->id) }}" class="btn btn-warning btn-sm">
                                         <i class="fa fa-pencil-alt text-white"></i>
                                     </a>
                                     <a href="{{ route('subkategori.edit', 1) }}" class="btn btn-danger btn-sm">
@@ -57,6 +58,7 @@
                                     </a>
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

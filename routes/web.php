@@ -5,6 +5,12 @@ use App\Http\Controllers\PercabanganController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\SubKategoriController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\CustomersController;
+use App\Http\Controllers\SalesController;
+use App\Http\Controllers\Sale_itemsController;
+use App\Http\Controllers\PaymentsController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,6 +19,12 @@ Route::get('/', function () {
 Route::resource('users', UserController::class);
 Route::resource('Kategori', KategoriController::class);
 Route::resource('subkategori', SubKategoriController::class);
+Route::resource('Category', CategoryController::class);
+Route::resource('Products', ProductsController::class);
+Route::resource('Customers', CustomersController::class);
+Route::resource('Sales', SalesController::class);
+Route::resource('Sale_items', Sale_itemsController::class);
+Route::resource('Payments', PaymentsController::class);
 
 // Percabangan Tugas 1 - 15
 

@@ -46,11 +46,12 @@
                             </tr>
                         </tfoot>
                         <tbody>
+                            @foreach($user as $user)
                             <tr>
-                                <td>Tiger Nixon</td>
-                                <td>tiger.nixon@gmail.com</td>
-                                <td>22/09/2025</td>
-                                <td>24/09/2025</td>
+                                <td>{{$user->name}}</td>
+                                <td>{{$user->email}}</td>
+                                <td>{{$user->created_at}}</td>
+                                <td>{{$user->updated_at}}</td>
                                 <td class="text-center">
                                     <a href="{{ route('users.edit', 1) }}" class="btn btn-warning btn-sm">
                                         <i class="fa fa-pencil-alt text-white"></i>
@@ -60,6 +61,7 @@
                                     </a>
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

@@ -1,1 +1,0 @@
-<h1>Kategori Menentukan Status Pendaftaran Berdasarkan Umur - {{$kategori}}</h1>

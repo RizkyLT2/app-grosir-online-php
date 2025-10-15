@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Kategori;
 
 class KategoriController extends Controller
 {
@@ -11,7 +12,8 @@ class KategoriController extends Controller
      */
     public function index()
     {
-        return view('Kategori.index');
+        $kategori = Kategori::get();
+        return view('Kategori.index', compact('kategori'));
     }
 
     /**
@@ -27,7 +29,11 @@ class KategoriController extends Controller
      */
     public function store(Request $request)
     {
-        return view('Kategori.index');
+        Kategori::create([
+            'nama' => $request->nama,
+            'deskripsi' => $request->deskripsi
+        ]);
+        return redirect()->route('Kategori.index');
     }
 
     /**
@@ -43,7 +49,8 @@ class KategoriController extends Controller
      */
     public function edit(string $id)
     {
-        return view('Kategori.edit');
+        $kategori = Kategori::find ($id);
+        return view('Kategori.edit', compact('kategori'));
     }
 
     /**
@@ -51,7 +58,12 @@ class KategoriController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $kategori = Kategori::find ($id);
+        $kategori = $kategori->update([
+            'nama' => $request->has('nama') ? $request->nama : $kategori->nama,
+            'deskripsi' => $request->has('deskripsi') ? $request->deskripsi : $Kategori->deskripsi
+        ]);
+        return redirect()->route('Kategori.index');
     }
 
     /**

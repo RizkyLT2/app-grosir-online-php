@@ -1,1 +1,0 @@
-<h1> Kategori Menentukan Status Pengguna Berdasarkan Level - {{$kategori}} </h1>
