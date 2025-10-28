@@ -4,13 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Kategori extends Model
+class Penjualan extends Model
 {
     
     protected $fillable = [
-        'nama',
-        'deskripsi',
+        'name',
     ];
 
-    
 }

@@ -51,11 +51,16 @@
                     <span>Dashboard</span></a>
             </li>
             <!-- Nav Item - Tables -->
-           <li class="nav-item">
-                <a class="nav-link" href="{{ route('Category.index') }}">
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('Sales.index') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Penjualan</span></a>
             </li>
+            <li class="nav-item">
+                 <a class="nav-link" href="{{ route('Sale_items.index') }}">
+                     <i class="fas fa-fw fa-table"></i>
+                     <span>Barang Penjualan</span></a>
+             </li>
            <li class="nav-item">
                 <a class="nav-link" href="{{ route('Products.index') }}">
                     <i class="fas fa-fw fa-table"></i>
@@ -66,30 +71,20 @@
                     <i class="fas fa-fw fa-table"></i>
                     <span>Pelanggan</span></a>
             </li>
-           <li class="nav-item">
-                <a class="nav-link" href="{{ route('Sales.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>Pembayaran</span></a>
-            </li>
-           <li class="nav-item">
-                <a class="nav-link" href="{{ route('Sale_items.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>Pengguna</span></a>
-            </li>
-           <li class="nav-item">
-                <a class="nav-link" href="{{ route('Payments.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>pengaturan</span></a>
-            </li>
+            <li class="nav-item">
+                 <a class="nav-link" href="{{ route('Payments.index') }}">
+                     <i class="fas fa-fw fa-table"></i>
+                     <span>Pembayaran</span></a>
+             </li>
+             <li class="nav-item">
+                 <a class="nav-link" href="{{ route('users.index') }}">
+                     <i class="fas fa-fw fa-table"></i>
+                     <span>Pengguna</span></a>
+             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('Kategori.index') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Kategori</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('users.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>Pengguna</span></a>
             </li>
 
             <!-- Divider -->
@@ -142,10 +137,17 @@
                                     Activity Log
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+
+                                <!-- Visible dropdown item -->
+                                <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Logout
                                 </a>
+
+                                <!-- Hidden form -->
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
                             </div>
                         </li>
 

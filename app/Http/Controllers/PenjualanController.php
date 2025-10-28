@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Category;
+use App\Models\Penjualan;
 
-class CategoryController extends Controller
+class PenjualanController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $category = Category::get();
-        return view('category.index', compact('category'));
+        $penjualan = Penjualan::get();
+        return view('Penjualan.index', compact('Penjualan'));
     }
 
     /**
@@ -21,7 +21,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view("category.create");
+        return view("Penjualan.create");
     }
 
     /**
@@ -29,10 +29,10 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        Category::create([
+        Penjualan::create([
             'name' => $request->nama
         ]);
-        return redirect()->route('Category.index');
+        return redirect()->route('Penjualan.index');
     }
 
     /**
@@ -48,8 +48,8 @@ class CategoryController extends Controller
      */
     public function edit(string $id)
     {
-        $category = Category::find ($id);
-        return view('category.edit', compact('category'));
+        $penjualan = Penjualan::find ($id);
+        return view('Penjualan.edit', compact('Penjualan'));
     }
 
     /**
@@ -57,11 +57,11 @@ class CategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $category = Category::find ($id);
-        $category = $category->update([
-            'name' => $request->has('nama') ? $request->nama : $category->name
+        $penjualan = Penjualan::find ($id);
+        $penjualan = $penjualan->update([
+            'name' => $request->has('nama') ? $request->nama : $penjualan->name
         ]);
-        return redirect()->route('Category.index');
+        return redirect()->route('Penjualan.index');
     }
 
     /**

@@ -5,26 +5,37 @@ use App\Http\Controllers\PercabanganController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\SubKategoriController;
-use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\CustomersController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\Sale_itemsController;
 use App\Http\Controllers\PaymentsController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('users', UserController::class);
-Route::resource('Kategori', KategoriController::class);
-Route::resource('subkategori', SubKategoriController::class);
-Route::resource('Category', CategoryController::class);
-Route::resource('Products', ProductsController::class);
-Route::resource('Customers', CustomersController::class);
-Route::resource('Sales', SalesController::class);
-Route::resource('Sale_items', Sale_itemsController::class);
-Route::resource('Payments', PaymentsController::class);
+Route::middleware(['auth'])->group(function () {
+    Route::resource('users', UserController::class);
+    Route::resource('Kategori', KategoriController::class);
+    Route::resource('subkategori', SubKategoriController::class);
+    Route::resource('Penjualan', PenjualanController::class);
+    Route::resource('Products', ProductsController::class);
+    Route::resource('Customers', CustomersController::class);
+    Route::resource('Sales', SalesController::class);
+    Route::resource('Sale_items', Sale_itemsController::class);
+    Route::resource('Payments', PaymentsController::class);
+});
+
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/', function () {
+    return view('welcome');
+})->middleware('auth');
 
 // Percabangan Tugas 1 - 15
 
